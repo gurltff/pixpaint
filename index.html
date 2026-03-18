@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skribbl – Draw, Guess & Have Fun!</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ══ THEME BAR ══ -->
+  <div class="theme-bar" id="theme-bar">
+    <div class="tpreset active" onclick="applyPreset('ember')" id="tp-ember">
+      <div class="tring" style="background:linear-gradient(135deg,#8B4513,#e8a020)">🔥</div>
+      <div class="tlabel">Deep Ember</div>
+    </div>
+    <div class="tpreset" onclick="applyPreset('ocean')" id="tp-ocean">
+      <div class="tring" style="background:linear-gradient(135deg,#0a2a4a,#1a6fa8)">🌊</div>
+      <div class="tlabel">Deep Ocean</div>
+    </div>
+    <div class="tpreset" onclick="applyPreset('forest')" id="tp-forest">
+      <div class="tring" style="background:linear-gradient(135deg,#1a3a1a,#2e7d32)">🌿</div>
+      <div class="tlabel">Forest</div>
+    </div>
+    <div class="tpreset" onclick="applyPreset('cyber')" id="tp-cyber">
+      <div class="tring" style="background:linear-gradient(135deg,#0d0221,#9b59b6)">⚡</div>
+      <div class="tlabel">Cyber Neon</div>
+    </div>
+    <div class="tpreset" onclick="applyPreset('candy')" id="tp-candy">
+      <div class="tring" style="background:linear-gradient(135deg,#ff9a9e,#f7797d)">🍭</div>
+      <div class="tlabel">Candy</div>
+    </div>
+    <div class="tpreset" onclick="applyPreset('midnight')" id="tp-midnight">
+      <div class="tring" style="background:linear-gradient(135deg,#0f0c29,#302b63)">🌙</div>
+      <div class="tlabel">Midnight</div>
+    </div>
+    <div class="tpreset" onclick="applyPreset('lava')" id="tp-lava">
+      <div class="tring" style="background:linear-gradient(135deg,#200122,#6f0000)">🌋</div>
+      <div class="tlabel">Lava</div>
+    </div>
+    <div class="tsep"></div>
+    <div class="tcustom" onclick="toggleCustomPanel()" id="tp-custom">
+      <div class="tcustom-ring">🎨</div>
+      <div class="tlabel">Custom</div>
+    </div>
+  </div>
+
+  <!-- ══ CUSTOM THEME PANEL ══ -->
+  <div id="custom-panel" style="display:none" class="custom-panel anim-su">
+    <div class="cp-title">🎨 Build Your Theme</div>
+    <div class="cp-sub">Click any swatch or type a hex code</div>
+    <div class="cp-grid">
+      <div class="cp-item">
+        <div class="cp-label">Background 1</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-bg1" value="#3d1f00" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-bg1" value="#3d1f00" oninput="syncHex('bg1')">
+        </div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-label">Background 2</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-bg2" value="#8B4513" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-bg2" value="#8B4513" oninput="syncHex('bg2')">
+        </div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-label">Background 3</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-bg3" value="#5C3317" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-bg3" value="#5C3317" oninput="syncHex('bg3')">
+        </div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-label">Accent / Title</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-acc" value="#e8a020" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-acc" value="#e8a020" oninput="syncHex('acc')">
+        </div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-label">Primary Button</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-btn" value="#c0392b" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-btn" value="#c0392b" oninput="syncHex('btn')">
+        </div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-label">Secondary Button</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-btn2" value="#2e6ab5" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-btn2" value="#2e6ab5" oninput="syncHex('btn2')">
+        </div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-label">Card Background</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-card" value="#231a0e" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-card" value="#231a0e" oninput="syncHex('card')">
+        </div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-label">Input Background</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-inp" value="#1a100a" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-inp" value="#1a100a" oninput="syncHex('inp')">
+        </div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-label">Text Color</div>
+        <div class="cp-row">
+          <input type="color" class="cp-swatch" id="cp-tx" value="#f0e6d3" oninput="updateCustomPreview()">
+          <input class="cp-hex" id="cph-tx" value="#f0e6d3" oninput="syncHex('tx')">
+        </div>
+      </div>
+    </div>
+    <div class="cp-preview-label">Preview</div>
+    <div class="theme-preview" id="theme-preview"></div>
+    <button class="cp-apply" onclick="applyCustomTheme()">✓ Apply My Theme</button>
+  </div>
+
+  <!-- ══ HOME SCREEN ══ -->
+  <div id="s-home" class="pop">
+    <div class="card">
+      <div class="logo">🎨</div>
+      <div class="title">Skribbl</div>
+      <div class="sub">Draw, Guess &amp; Have Fun!</div>
+
+      <div class="lbl">Your Avatar</div>
+      <div class="av-grid" id="av-grid"></div>
+
+      <div class="lbl">Your Name</div>
+      <input class="inp" id="h-name" placeholder="Enter your name..." maxlength="20" autocomplete="off" />
+
+      <button class="btn bp" onclick="doCreate()" id="btn-c" disabled>✦ Create Room</button>
+
+      <div class="divider">
+        <div class="dl"></div>
+        <div class="dt">OR</div>
+        <div class="dl"></div>
+      </div>
+
+      <div class="lbl">Join a Room</div>
+      <input class="inp room-inp" id="h-room" placeholder="Room code..." maxlength="6" autocomplete="off" />
+      <button class="btn bs" onclick="doJoin()" id="btn-j" disabled>🚪 Join Room</button>
+    </div>
+  </div>
+
+  <!-- ══ LOBBY SCREEN ══ -->
+  <div id="s-lobby" style="display:none">
+    <div class="lcard anim-su">
+      <div class="title" style="font-size:24px;margin-bottom:2px">Game Lobby</div>
+      <div class="sub">Share the room code with friends!</div>
+      <div class="rcode" id="l-code" onclick="copyCode()">XXXXXX</div>
+      <div class="copy-hint">Click to copy</div>
+      <div id="l-players"></div>
+      <button class="btn bp" id="btn-start" onclick="startGame()" style="margin-top:12px">🎮 Start Game</button>
+      <div id="l-wait" style="display:none" class="wait-msg">Waiting for host to start...</div>
+    </div>
+  </div>
+
+  <!-- ══ GAME SCREEN ══ -->
+  <div id="s-game" style="display:none">
+    <div class="game-layout">
+
+      <!-- LEFT: canvas panel -->
+      <div>
+        <div class="gpanel" style="position:relative" id="gpanel">
+          <div class="ghead">
+            <div class="drawing-label">Drawing:</div>
+            <div class="word-row">
+              <div class="word-track" id="g-word">_ _ _ _ _</div>
+              <div class="timer-badge" id="g-timer">60s</div>
+            </div>
+            <div class="round-label" id="g-round">Round 1/3</div>
+          </div>
+
+          <canvas id="g-canvas" width="600" height="370"></canvas>
+
+          <!-- word selection modal -->
+          <div id="w-modal" class="wmodal-bg" style="display:none">
+            <div class="wmodal pop">
+              <div class="wmodal-title">Choose your word!</div>
+              <button class="wopt" id="wo1" onclick="pickWord(0)"></button>
+              <button class="wopt" id="wo2" onclick="pickWord(1)"></button>
+              <button class="wopt" id="wo3" onclick="pickWord(2)"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- colour palette bar -->
+        <div class="cbar">
+          <div id="pal-row"></div>
+          <input type="color" id="c-custom" value="#111111" class="c-custom-inp" title="Custom colour" />
+          <div class="sep"></div>
+          <span class="size-lbl">Size</span>
+          <input type="range" min="1" max="30" value="4" step="1" id="c-size" class="size-slider" />
+          <span class="size-val" id="c-sv">4</span>
+          <div class="sep"></div>
+          <label class="ftog">
+            <input type="checkbox" id="fill-chk" checked /> Filled
+          </label>
+        </div>
+
+        <!-- tool buttons -->
+        <div class="toolbelt">
+          <button class="tbig tb-green atool" id="tl-pen"    onclick="setTool('pen')">✏️ Pen</button>
+          <button class="tbig tb-red"          id="tl-brush"  onclick="setTool('brush')">🖌️ Brush</button>
+          <button class="tbig tb-blue"         id="tl-pencil" onclick="setTool('pencil')">🔏 Pencil</button>
+          <button class="tbig tb-orange"       id="tl-eraser" onclick="setTool('eraser')">🧹 Eraser</button>
+          <button class="tbig tb-purple"       id="tl-fill"   onclick="setTool('fill')">🪣 Fill</button>
+          <button class="tbig tb-dark"                        onclick="clearCanvas()">🗑️ Clear</button>
+          <button class="tbig tb-teal"         id="tl-rect"   onclick="setTool('rect')">▭ Rect</button>
+          <button class="tbig tb-pink"         id="tl-circle" onclick="setTool('circle')">◯ Circle</button>
+          <button class="tbig tb-indigo"                      onclick="undoStroke()">↩ Undo</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: guess + scoreboard panel -->
+      <div class="rpanel">
+        <div class="rphead">
+          <span id="rp-icon">✏️</span>
+          <span id="rp-title">Guess the word!</span>
+        </div>
+
+        <div class="scoreboard" id="scoreboard"></div>
+        <div class="chat-feed" id="chat-feed"></div>
+
+        <div class="ginput-area">
+          <div class="ginput-label" id="ginput-label">Type your guess below 👇</div>
+          <div class="ginput-row">
+            <input class="ginput" id="g-input" placeholder="Your guess here..." autocomplete="off"
+              onkeydown="if(event.key==='Enter')sendGuess()" />
+            <button class="gsend" onclick="sendGuess()">→</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ GAME OVER SCREEN ══ -->
+  <div id="s-gameover" style="display:none">
+    <div class="gocard pop">
+      <div class="go-trophy">🏆</div>
+      <div class="title" style="font-size:28px;margin-bottom:16px">Game Over!</div>
+      <div id="go-scores"></div>
+      <button class="btn bp" onclick="goHome()" style="margin-top:18px">🏠 Play Again</button>
+    </div>
+  </div>
+
+</div><!-- /.app -->
+
+<script src="js/words.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
